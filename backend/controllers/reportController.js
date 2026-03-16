@@ -1,15 +1,15 @@
-const Report = require('../models/Report');
-const Inventory = require('../models/Inventory');
-const Lab = require('../models/Lab');
-const PDFDocument = require('pdfkit');
-const ExcelJS = require('exceljs');
+import Report from '../models/Report.js';
+import Inventory from '../models/Inventory.js';
+import Lab from '../models/Lab.js';
+import PDFDocument from 'pdfkit';
+import ExcelJS from 'exceljs';
 
 /**
  * Get budget report
  * @param {Object} req - Express request object
  * @param {Object} res - Express response object
  */
-exports.getBudgetReport = async (req, res) => {
+export const getBudgetReport = async (req, res) => {
   try {
     const report = await Report.findOne({ type: 'budget' });
     res.json(report);
@@ -23,7 +23,7 @@ exports.getBudgetReport = async (req, res) => {
  * @param {Object} req - Express request object
  * @param {Object} res - Express response object
  */
-exports.getUsageReport = async (req, res) => {
+export const getUsageReport = async (req, res) => {
   try {
     const report = await Report.findOne({ type: 'usage' });
     res.json(report);
@@ -37,7 +37,7 @@ exports.getUsageReport = async (req, res) => {
  * @param {Object} req - Express request object
  * @param {Object} res - Express response object
  */
-exports.generateInventoryPDF = async (req, res) => {
+export const generateInventoryPDF = async (req, res) => {
   try {
     // Get query parameters for filtering
     const { lab, status, startDate, endDate } = req.query;
@@ -129,7 +129,7 @@ exports.generateInventoryPDF = async (req, res) => {
  * @param {Object} req - Express request object
  * @param {Object} res - Express response object
  */
-exports.generateInventoryExcel = async (req, res) => {
+export const generateInventoryExcel = async (req, res) => {
   try {
     // Get query parameters for filtering
     const { lab, status, startDate, endDate } = req.query;

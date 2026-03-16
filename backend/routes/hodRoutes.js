@@ -1,26 +1,18 @@
-const express = require('express');
+// routes/hodRoutes.js
+import express from 'express';
+import {
+  getLabsByDepartment,
+  getInventoryByLab
+} from '../controllers/hodController.js';
+import auth from '../middleware/auth.js';
+import { isHOD } from '../middleware/roles.js';
+import { asyncHandler } from '../middleware/errorHandler.js';
+import { validateObjectId } from '../middleware/validation.js';
+
 const router = express.Router();
-const Lab = require('../models/Lab');
-const Inventory = require('../models/Inventory');
 
-// Get all labs for a department (HOD view)
-router.get('/labs/:department', async (req, res) => {
-  try {
-    const labs = await Lab.find({ department: req.params.department });
-    res.json(labs);
-  } catch (error) {
-    res.status(500).json({ message: 'Failed to fetch labs', error });
-  }
-});
+// Protected routes - HOD only
+router.get('/labs/:department', auth, isHOD, asyncHandler(getLabsByDepartment));
+router.get('/lab/:labId/inventory', auth, isHOD, validateObjectId, asyncHandler(getInventoryByLab));
 
-// Get all inventory items for a specific lab
-router.get('/lab/:labId/inventory', async (req, res) => {
-  try {
-    const inventory = await Inventory.find({ labId: req.params.labId });
-    res.json(inventory);
-  } catch (error) {
-    res.status(500).json({ message: 'Failed to fetch inventory', error });
-  }
-});
-
-module.exports = router;
+export default router;

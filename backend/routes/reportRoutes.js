@@ -1,12 +1,13 @@
-const express = require('express');
+// routes/reportRoutes.js
+import express from 'express';
+import auth from '../middleware/auth.js';
+import { generateInventoryPDF, generateInventoryExcel } from '../controllers/reportController.js';
+import { asyncHandler } from '../middleware/errorHandler.js';
+
 const router = express.Router();
-const auth = require('../middleware/auth');
-const { generateInventoryPDF, generateInventoryExcel } = require('../controllers/reportController');
 
-// Generate inventory report in PDF format
-router.get('/inventory/pdf', auth, generateInventoryPDF);
+// Protected routes
+router.get('/inventory/pdf', auth, asyncHandler(generateInventoryPDF));
+router.get('/inventory/excel', auth, asyncHandler(generateInventoryExcel));
 
-// Generate inventory report in Excel format
-router.get('/inventory/excel', auth, generateInventoryExcel);
-
-module.exports = router;
+export default router;

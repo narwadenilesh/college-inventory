@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const inventoryItemSchema = new mongoose.Schema({
   name: {
@@ -66,4 +66,4 @@ inventoryItemSchema.pre('save', function(next) {
 
 const InventoryItem = mongoose.model('InventoryItem', inventoryItemSchema);
 
-module.exports = InventoryItem;
+export default InventoryItem;

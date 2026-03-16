@@ -1,11 +1,15 @@
-const express = require('express');
-const router = express.Router();
-const {
+// routes/departmentRoutes.js
+import express from 'express';
+import {
   getDepartments,
   addDepartment
-} = require('../controllers/departmentController');
+} from '../controllers/departmentController.js';
+import { asyncHandler } from '../middleware/errorHandler.js';
 
-router.get('/', getDepartments);
-router.post('/add', addDepartment);
+const router = express.Router();
 
-module.exports = router;
+// Public routes
+router.get('/', asyncHandler(getDepartments));
+router.post('/add', asyncHandler(addDepartment));
+
+export default router;

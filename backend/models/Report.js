@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 /**
  * Report schema for storing various reports in the system
@@ -61,5 +61,5 @@ reportSchema.pre('save', function(next) {
 
 const Report = mongoose.model('Report', reportSchema);
 
-module.exports = Report;
+export default Report;
 

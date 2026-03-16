@@ -1,5 +1,5 @@
 // models/Request.js
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const requestSchema = new mongoose.Schema({
   type: {
@@ -64,4 +64,4 @@ requestSchema.pre('save', function(next) {
 
 const Request = mongoose.model('Request', requestSchema);
 
-module.exports = Request;
+export default Request;

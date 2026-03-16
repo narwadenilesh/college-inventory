@@ -1,11 +1,11 @@
 // controllers/requestController.js
-const Request = require('../models/Request');
-const Inventory = require('../models/Inventory');
-const User = require('../models/User');
-const Lab = require('../models/Lab');
+import Request from '../models/Request.js';
+import Inventory from '../models/Inventory.js';
+import User from '../models/User.js';
+import Lab from '../models/Lab.js';
 
 // Get all requests
-exports.getAllRequests = async (req, res) => {
+export const getAllRequests = async (req, res) => {
   try {
     const requests = await Request.find()
       .populate('lab', 'name department')
@@ -24,7 +24,7 @@ exports.getAllRequests = async (req, res) => {
 };
 
 // Get requests by department
-exports.getRequestsByDepartment = async (req, res) => {
+export const getRequestsByDepartment = async (req, res) => {
   try {
     const { departmentName } = req.params;
     
@@ -56,7 +56,7 @@ exports.getRequestsByDepartment = async (req, res) => {
 };
 
 // Get requests by lab
-exports.getRequestsByLab = async (req, res) => {
+export const getRequestsByLab = async (req, res) => {
   try {
     const { labId } = req.params;
     
@@ -77,7 +77,7 @@ exports.getRequestsByLab = async (req, res) => {
 };
 
 // Create new request
-exports.createRequest = async (req, res) => {
+export const createRequest = async (req, res) => {
   try {
     const { type, title, description, lab, item, estimatedCost } = req.body;
     
@@ -128,7 +128,7 @@ exports.createRequest = async (req, res) => {
 };
 
 // Update request status
-exports.updateRequestStatus = async (req, res) => {
+export const updateRequestStatus = async (req, res) => {
   try {
     const { requestId } = req.params;
     const { status, remarks } = req.body;
@@ -188,7 +188,7 @@ exports.updateRequestStatus = async (req, res) => {
 };
 
 // Get pending requests count
-exports.getPendingRequestsCount = async (req, res) => {
+export const getPendingRequestsCount = async (req, res) => {
   try {
     const count = await Request.countDocuments({ 
       status: { $in: ['pending', 'approved', 'in_progress'] } 

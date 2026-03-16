@@ -1,8 +1,9 @@
-const mongoose = require('mongoose');
-const User = require('./User');
-const Lab = require('./Lab');
-const InventoryItem = require('./Inventory');
-const dotenv = require('dotenv');
+import mongoose from 'mongoose';
+import User from './User';
+import Lab from './Lab';
+import InventoryItem from './Inventory';
+import dotenv from "dotenv"
+
 
 // Load environment variables
 dotenv.config();
@@ -132,47 +133,6 @@ const LAB_EQUIPMENT_CATEGORIES = {
   ]
 };
 
-// async function insertSingleUser() {
-//   try {
-//     await mongoose.connect(MONGO_URI);
-//     console.log('Connected to MongoDB');
-
-//     // User data
-//     const userData = {
-//       name: 'lab assistant',
-//       email: 'labassistant@example.com',
-//       password: '12345678',  // This will be hashed by the pre-save middleware
-//       role: 'lab_assistant',
-//       department: 'Electronic and Telecommunication'
-//     };
-
-//     // Check if user with this email already exists
-//     const existingUser = await User.findOne({ email: userData.email });
-//     if (existingUser) {
-//       console.log(`User with email ${userData.email} already exists. Deleting before re-creating.`);
-//       await User.deleteOne({ email: userData.email });
-//     }
-
-//     // Create a new user instance
-//     const user = new User(userData);
-    
-//     // Save user - this will trigger the password hashing middleware
-//     const savedUser = await user.save();
-    
-//     console.log('User created successfully:');
-//     console.log(`- Name: ${savedUser.name}`);
-//     console.log(`- Email: ${savedUser.email}`);
-//     console.log(`- Role: ${savedUser.role}`);
-//     console.log(`- Department: ${savedUser.department}`);
-//     console.log(`- Password has been hashed: ${savedUser.password !== userData.password}`);
-
-//   } catch (error) {
-//     console.error('Error inserting user:', error.message);
-//   } finally {
-//     await mongoose.disconnect();
-//     console.log('Disconnected from MongoDB');
-//   }
-// }
 
 async function insertLabs() {
   try {
@@ -362,12 +322,16 @@ async function insertSampleInventory() {
 // insertLabs();
 // insertSampleInventory();
 
-// To run multiple functions in sequence
-(async () => {
-  // First insert labs if needed
-  await insertLabs();
-  
-  // Then add inventory items for those labs
-  // Uncomment the next line when you want to add inventory
-  // await insertSampleInventory();
-})();  
+// NOTE: Labs should be created dynamically by HOD only through the API
+// This script is disabled to prevent automatic lab insertion
+// Labs can only be created via POST /api/lab endpoint by authenticated HOD users
+
+// To run multiple functions in sequence (DISABLED)
+// (async () => {
+//   // First insert labs if needed
+//   await insertLabs();
+//   
+//   // Then add inventory items for those labs
+//   // Uncomment the next line when you want to add inventory
+//   // await insertSampleInventory();
+// })();  

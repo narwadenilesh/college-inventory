@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { api } from '../utlis';
 import { 
   ChevronDown, 
@@ -21,6 +21,7 @@ import InventoryList from './components/InventoryList';
 import LabsOverview from './components/LabsOverview';
 import DepartmentStats from './components/DepartmentStats';
 import RequestsOverview from './components/RequestsOverview';
+import CreateLabModal from './components/CreateLabModal';
 
 const HODDashboard = () => {
   // UI state
@@ -40,6 +41,7 @@ const HODDashboard = () => {
   const [requestsError, setRequestsError] = useState(null);
   const [loading, setLoading] = useState(true);
   const [userData, setUserData] = useState(null);
+  const [showCreateLabModal, setShowCreateLabModal] = useState(false);
   // Set to false to use real data
   const useMockData = false;
 
@@ -140,42 +142,46 @@ const HODDashboard = () => {
   }, []);
 
   // Fetch labs data
-  useEffect(() => {
-    const fetchLabs = async () => {
-      try {
-        const response = await api.get('/lab');
-        
-        // If department filter is active, filter labs by department
-        let filteredLabs = response.data;
-        if (departmentFilter) {
-          filteredLabs = response.data.filter(lab => lab.department === departmentFilter);
-        }
-        
-        // Assign random incharge names to labs without incharge
-        const labsWithIncharge = filteredLabs.map(lab => {
-          if (!lab.incharge || !lab.incharge.name) {
-            // Select a random name from facultyNames
-            const randomIndex = Math.floor(Math.random() * facultyNames.length);
-            return {
-              ...lab,
-              incharge: {
-                name: facultyNames[randomIndex],
-                _id: `temp-incharge-${randomIndex}`,
-                email: facultyNames[randomIndex].toLowerCase().replace(/\s+/g, '.') + '@college.edu'
-              }
-            };
-          }
-          return lab;
-        });
-        
-        setLabs(labsWithIncharge);
-      } catch (err) {
-        console.error('Error fetching labs:', err);
+  const fetchLabs = useCallback(async () => {
+    try {
+      const response = await api.get('/lab');
+      
+      // If department filter is active, filter labs by department
+      let filteredLabs = response.data;
+      if (departmentFilter) {
+        filteredLabs = response.data.filter(lab => lab.department === departmentFilter);
       }
-    };
-    
-    fetchLabs();
+      
+      // Assign random incharge names to labs without incharge
+      const labsWithIncharge = filteredLabs.map(lab => {
+        if (!lab.inCharge || !lab.inCharge.name) {
+          // Select a random name from facultyNames
+          const randomIndex = Math.floor(Math.random() * facultyNames.length);
+          return {
+            ...lab,
+            incharge: {
+              name: facultyNames[randomIndex],
+              _id: `temp-incharge-${randomIndex}`,
+              email: facultyNames[randomIndex].toLowerCase().replace(/\s+/g, '.') + '@college.edu'
+            }
+          };
+        }
+        // Map inCharge to incharge for consistency
+        return {
+          ...lab,
+          incharge: lab.inCharge
+        };
+      });
+      
+      setLabs(labsWithIncharge);
+    } catch (err) {
+      console.error('Error fetching labs:', err);
+    }
   }, [departmentFilter]);
+
+  useEffect(() => {
+    fetchLabs();
+  }, [fetchLabs]);
 
   // Fetch inventory data
   useEffect(() => {
@@ -479,12 +485,26 @@ const HODDashboard = () => {
         );
         
       case 'labs':
-        return <LabsOverview 
-          labs={labs} 
-          setLabFilter={setLabFilter}
-          setActiveTab={setActiveTab}
-          inventoryItems={inventoryItems}
-        />;
+        return (
+          <div className="space-y-6">
+            <div className="flex justify-between items-center">
+              <h2 className="text-xl font-semibold text-gray-800">Department Labs</h2>
+              <button
+                onClick={() => setShowCreateLabModal(true)}
+                className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors"
+              >
+                <PlusCircle size={20} />
+                <span>Create Lab</span>
+              </button>
+            </div>
+            <LabsOverview 
+              labs={labs} 
+              setLabFilter={setLabFilter}
+              setActiveTab={setActiveTab}
+              inventoryItems={inventoryItems}
+            />
+          </div>
+        );
         
       case 'inventory':
         return (
@@ -650,6 +670,13 @@ const HODDashboard = () => {
           onClick={() => setMobileMenuOpen(false)}
         ></div>
       )}
+      
+      <CreateLabModal
+        show={showCreateLabModal}
+        onClose={() => setShowCreateLabModal(false)}
+        onSuccess={fetchLabs}
+        userDepartment={userData?.department}
+      />
     </div>
   );
 };

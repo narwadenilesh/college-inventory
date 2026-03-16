@@ -1,24 +1,23 @@
-const express = require('express');
+// routes/requestRoutes.js
+import express from 'express';
+import auth from '../middleware/auth.js';
+import * as requestController from '../controllers/requestController.js';
+import { asyncHandler } from '../middleware/errorHandler.js';
+import { validateObjectId } from '../middleware/validation.js';
+
 const router = express.Router();
-const auth = require('../middleware/auth');
-const requestController = require('../controllers/requestController');
 
-// Get all requests
-router.get('/', auth, requestController.getAllRequests);
+// Protected routes
+router.get('/', auth, asyncHandler(requestController.getAllRequests));
+router.get('/department/:departmentName', auth, asyncHandler(requestController.getRequestsByDepartment));
 
-// Get requests by department
-router.get('/department/:departmentName', auth, requestController.getRequestsByDepartment);
+router.get('/lab/:labId', auth, validateObjectId, asyncHandler(requestController.getRequestsByLab));
 
-// Get requests by lab
-router.get('/lab/:labId', auth, requestController.getRequestsByLab);
+router.get('/stats/pending', auth, asyncHandler(requestController.getPendingRequestsCount));
 
-// Create a new request
-router.post('/', auth, requestController.createRequest);
+router.post('/', auth, asyncHandler(requestController.createRequest));
 
-// Update request status
-router.put('/:requestId', auth, requestController.updateRequestStatus);
+router.put('/:requestId', auth, validateObjectId, asyncHandler(requestController.updateRequestStatus));
 
-// Get pending requests count
-router.get('/stats/pending', auth, requestController.getPendingRequestsCount);
 
-module.exports = router;
+export default router;

@@ -1,10 +1,11 @@
 // controllers/statsController.js
-const Inventory = require('../models/Inventory');
-const Request = require('../models/Request');
-const Lab = require('../models/Lab');
+import mongoose from 'mongoose';
+import Inventory from '../models/Inventory.js';
+import Request from '../models/Request.js';
+import Lab from '../models/Lab.js';
 
 // Get dashboard stats for a specific lab
-exports.getLabDashboardStats = async (req, res) => {
+export const getLabDashboardStats = async (req, res) => {
   try {
     const { labId } = req.params;
     

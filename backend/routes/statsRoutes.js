@@ -1,15 +1,16 @@
 // routes/statsRoutes.js
-const express = require('express');
+import express from 'express';
+import auth from '../middleware/auth.js';
+import * as statsController from '../controllers/statsController.js';
+import { asyncHandler } from '../middleware/errorHandler.js';
+import { validateObjectId } from '../middleware/validation.js';
+
 const router = express.Router();
-const auth = require('../middleware/auth');
-const statsController = require('../controllers/statsController');
 
-// Get dashboard stats for a specific lab
-router.get('/lab/:labId', auth, statsController.getLabDashboardStats);
-
-// Keep the placeholder route for testing purposes
+// Protected routes
 router.get('/', auth, (req, res) => {
   res.json({ message: "Stats routes are working" });
 });
+router.get('/lab/:labId', auth, validateObjectId, asyncHandler(statsController.getLabDashboardStats));
 
-module.exports = router;
+export default router;

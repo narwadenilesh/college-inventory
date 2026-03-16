@@ -1,14 +1,13 @@
-const mongoose = require('mongoose');
-const dotenv = require('dotenv');
+import {mongoose} from 'mongoose';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 // Function to connect to MongoDB
 const connectDB = async () => {
   try {
     // Establish connection with MongoDB using the URI stored in the environment variable
-    await mongoose.connect(process.env.MONGO_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+    await mongoose.connect(process.env.MONGO_URI);
     console.log('MongoDB connected successfully');
   } catch (err) {
     console.error('Error connecting to MongoDB:', err.message);
@@ -18,4 +17,4 @@ const connectDB = async () => {
 };
 
 // Export the connectDB function so it can be used in other files
-module.exports = connectDB;
+export default connectDB;
