@@ -7,6 +7,7 @@ import Inventory from '../models/Inventory.js';
  * @route GET /api/hod/labs/:department
  * @access Private
  */
+
 export const getLabsByDepartment = async (req, res) => {
   try {
     const labs = await Lab.find({ department: req.params.department });

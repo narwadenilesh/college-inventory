@@ -11,6 +11,7 @@ const router = express.Router();
 router.get('/', auth, (req, res) => {
   res.json({ message: "Stats routes are working" });
 });
+
 router.get('/lab/:labId', auth, validateObjectId, asyncHandler(statsController.getLabDashboardStats));
 
 export default router;
